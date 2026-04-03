@@ -2,8 +2,16 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 
+interface Heart {
+  id: number;
+  left: number;
+  duration: number;
+  size: number;
+  opacity: number;
+}
+
 export default function FloatingHeartsBackground() {
-  const [hearts, setHearts] = useState<any[]>([]);
+  const [hearts, setHearts] = useState<Heart[]>([]);
 
   useEffect(() => {
     const interval = setInterval(() => {

@@ -29,9 +29,9 @@ export default function FinalProposal() {
         className="bg-white/20 backdrop-blur-xl border border-white/40 p-8 md:p-14 rounded-3xl shadow-[0_0_60px_rgba(255,105,180,0.4)] max-w-2xl"
       >
         <p className="text-2xl md:text-4xl text-white leading-relaxed font-playfair mb-8 drop-shadow-md italic">
-          "Every moment with you feels magical.<br/>
+          &ldquo;Every moment with you feels magical.<br/>
           Every smile of yours lights up my world.<br/>
-          I promise to cherish you forever."
+          I promise to cherish you forever.&rdquo;
         </p>
         <motion.p 
           initial={{ scale: 0.8, opacity: 0 }}
