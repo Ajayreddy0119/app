@@ -7,7 +7,9 @@ export async function POST(request: Request) {
 
     // Nodemailer configuration
     const transporter = nodemailer.createTransport({
-      service: 'gmail', // You can change this if you use another provider
+      host: 'smtp.gmail.com',
+      port: 587,
+      secure: false, // true for 465, false for other ports
       auth: {
         user: process.env.SMTP_EMAIL,
         pass: process.env.SMTP_PASSWORD, // Use Gmail App Password, not normal password
@@ -41,6 +43,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: true, message: 'Email sent successfully!' });
   } catch (error) {
     console.error('Email Error:', error);
-    return NextResponse.json({ success: false, error: 'Failed to send email. Check your SMTP credentials in .env.local' }, { status: 500 });
+    return NextResponse.json({ success: false, error: `Failed to send email: ${error.message}` }, { status: 500 });
   }
 }
