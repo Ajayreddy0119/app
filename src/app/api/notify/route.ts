@@ -43,6 +43,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: true, message: 'Email sent successfully!' });
   } catch (error) {
     console.error('Email Error:', error);
-    return NextResponse.json({ success: false, error: `Failed to send email: ${error.message}` }, { status: 500 });
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+    return NextResponse.json({ success: false, error: `Failed to send email: ${errorMessage}` }, { status: 500 });
   }
 }
